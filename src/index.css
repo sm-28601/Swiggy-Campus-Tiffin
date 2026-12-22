@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", Inter, system-ui, sans-serif;
+  --color-brand: #fc8019;
+  --color-brand-dark: #e66e0e;
+  --color-brand-ink: #b04d00;
+  --color-tint: #fff2e6;
+  --color-canvas: #fff9f4;
+  --color-ink: #202124;
+  --color-muted: #71717a;
+  --color-success: #16a34a;
+  --color-warning: #d97706;
+  --color-danger: #dc2626;
+  --color-line: #e5e7eb;
+  --shadow-card: 0 1px 2px rgb(32 33 36 / 0.04), 0 1px 0 rgb(32 33 36 / 0.02);
+  --shadow-pop: 0 12px 32px -8px rgb(66 38 12 / 0.18), 0 2px 6px rgb(66 38 12 / 0.06);
+}
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  body { @apply bg-canvas font-sans text-[15px] leading-relaxed text-ink antialiased; }
+  h1, h2, h3, h4 { @apply leading-tight font-bold tracking-tight; text-wrap: balance; }
+  button, a, select, input, textarea, [tabindex] { @apply outline-offset-2 focus-visible:outline-2 focus-visible:outline-brand-dark; }
+  button:not(:disabled), select, label:has(input) { cursor: pointer; }
+  table { font-variant-numeric: tabular-nums; }
+}
+
+@layer components {
+  .range { appearance: none; height: 6px; border-radius: 99px; background: linear-gradient(to right, var(--color-brand) var(--p), var(--color-line) var(--p)); }
+  .range::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--color-brand); border: 3px solid white; box-shadow: 0 1px 5px rgb(66 38 12 / 0.35); }
+  .range::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: var(--color-brand); border: 3px solid white; box-shadow: 0 1px 5px rgb(66 38 12 / 0.35); }
+}
+
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(0.98); } }
+@keyframes shimmer { to { background-position: -200% 0; } }
+@keyframes scan { 0%, 100% { top: 8%; } 50% { top: 90%; } }
+@utility animate-pop { animation: pop 0.18s ease-out; }
+@utility skeleton {
+  background: linear-gradient(90deg, #f6ece3 25%, #fdf6f0 50%, #f6ece3 75%) 0 0 / 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+@utility nums { font-variant-numeric: tabular-nums; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+@media print {
+  .no-print { display: none !important; }
+  body { background: white; }
+}
